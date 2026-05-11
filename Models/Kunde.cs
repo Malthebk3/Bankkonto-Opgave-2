@@ -1,3 +1,5 @@
+namespace Bankkonto_Opgave_2.Models;
+
 public abstract class Kunde
 {
     public string KundeId { get; protected set; }

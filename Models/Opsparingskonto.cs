@@ -1,3 +1,5 @@
+namespace Bankkonto_Opgave_2.Models;
+
 public class Opsparingskonto : BankKonto
 {
     public Opsparingskonto(string kontonummer, double saldo, string type): base(kontonummer, saldo, type)
@@ -13,5 +15,6 @@ public class Opsparingskonto : BankKonto
             throw new ArgumentException("Utilstrækkelige midler");
         
         Saldo -= amount;
+        AddTransaction(-amount, "Hævet");
     }
 }

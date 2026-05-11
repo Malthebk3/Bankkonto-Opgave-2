@@ -1,3 +1,5 @@
+namespace Bankkonto_Opgave_2.Models;
+
 public class Lønkonto : BankKonto
 {
     public double Overtræk = 1000;
@@ -14,5 +16,6 @@ public class Lønkonto : BankKonto
             throw new ArgumentException("Utilstrækkelige midler");
         
         Saldo -= amount;
+        AddTransaction(-amount, "Hævet");
     }
 }

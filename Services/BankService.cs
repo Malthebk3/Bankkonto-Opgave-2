@@ -1,48 +1,31 @@
+using Bankkonto_Opgave_2.Models;
+
+namespace Bankkonto_Opgave_2.Services;
 public class BankService
 {
     private int KundeCounter = 10000;
     private int KontoCounter = 100000;
-    private List<Kunde> kunder = new List<Kunde>();
+    public readonly List<Kunde> kunder = [];
     public Kunde OpretKunde(string navn, string type)
     {
-        Kunde kunde;
-
-        if (type == "senior")
+        Kunde kunde = type.ToLower() switch
         {
-            kunde = new SeniorKunde(GenerateKundeId(), navn);
-        }
-        else if (type == "fordel")
-        {
-            kunde = new FordelsKunde(GenerateKundeId(), navn);
-        }
-        else if (type == "normal")
-        {
-            kunde = new NormalKunde(GenerateKundeId(), navn);
-        }
-        else
-        {
-            throw new ArgumentException("Ukendt kunde type");
-        }
-
+            "senior" => new SeniorKunde(GenerateKundeId(), navn),
+            "fordel" => new FordelsKunde(GenerateKundeId(), navn),
+            "normal" => new NormalKunde(GenerateKundeId(), navn),
+            _ => throw new ArgumentException("Ukendt kunde type"),
+        };
         kunder.Add(kunde);
         return kunde;
     }
     public BankKonto OpretKonto(Kunde kunde, string type, double startSaldo)
     {
-        BankKonto konto;
-
-        if (type == "opsparing")
+        BankKonto konto = type.ToLower() switch
         {
-            konto = new Opsparingskonto(GenerateKontonummer(), startSaldo, type);
-        }
-        else if (type == "løn")
-        {
-            konto = new Lønkonto(GenerateKontonummer(), startSaldo, type);
-        }
-        else
-        {
-            throw new ArgumentException("Ukendt konto type");
-        }
+            "opsparing" => new Opsparingskonto(GenerateKontonummer(), startSaldo, type),
+            "løn" => new Lønkonto(GenerateKontonummer(), startSaldo, type),
+            _ => throw new ArgumentException("Ukendt konto type"),
+        };
         kunde.Konti.Add(konto);
         return konto;
     }
@@ -72,7 +55,7 @@ public class BankService
     {
         try
         {
-            konto.Withdraw(amount);
+            konto -= amount;
             Console.WriteLine("Withdrawal successful");
             Console.WriteLine("Balance: " + konto.Saldo);
         }
@@ -85,7 +68,7 @@ public class BankService
     {
         try
         {
-            konto.Deposit(amount);
+            konto += amount;
             Console.WriteLine("Deposit successful");
             Console.WriteLine("Balance: " + konto.Saldo);
         }
@@ -94,7 +77,7 @@ public class BankService
             Console.WriteLine("Deposit failed: " + ex.Message);
         }
     }
-    //Method overload
+    //Method overload, deposit using kontoNummer instead of BankKonto object
     public void Deposit(Kunde kunde, string kontoNummer, double amount)
     {
         foreach(BankKonto konto in kunde.Konti)
@@ -106,35 +89,6 @@ public class BankService
             }
         }
         throw new ArgumentException("Konto ikke fundet");
-    }
-    public void PrintKunder()
-    {
-        foreach (Kunde kunde in kunder)
-        {
-            Console.WriteLine($"Kunde ID: {kunde.KundeId}, Navn: {kunde.Navn}");
-        }
-    }
-    public void PrintAll()
-    {
-        foreach (Kunde kunde in kunder)
-        {
-            Console.WriteLine($"Kunde ID: {kunde.KundeId}, Navn: {kunde.Navn}");
-            foreach(BankKonto konto in kunde.Konti)
-            {
-                Console.WriteLine($"Kontonummer: {konto.Kontonummer}, Konto-type: {konto.Type}, saldo: {konto.Saldo}");
-            }
-        }
-    }
-    public void VisInfo(Kunde kunde)
-    {
-        Console.WriteLine($"Her er alt information om {kunde.Navn}:");
-        Console.WriteLine($"Kunde ID: {kunde.KundeId}");
-        Console.WriteLine($"Rente bonus: {kunde.GetRenteBonus()}");
-        Console.WriteLine("Konti:");
-        foreach (var konti in kunde.Konti)
-        {
-            Console.WriteLine($"Kontonummer: {konti.Kontonummer}, Konto-type: {konti.Type}, Saldo: {konti.Saldo}");
-        }
     }
     public void AnvendÅrligeRenter()
     {
@@ -161,3 +115,4 @@ public class BankService
         return $"DK-{KontoCounter}";
     }
 }
+
