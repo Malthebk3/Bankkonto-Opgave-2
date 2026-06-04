@@ -45,14 +45,19 @@ public class AdminView(BankService service)
                 case "4":
                     Console.Clear();
                     PrintKunder();
+                    Console.ReadKey();
                     break;
                 case "5":
                     Console.Clear();
                     PrintAll();
+                    Console.ReadKey();
                     break;
                 case "6":
                     Console.Clear();
                     _service.AnvendÅrligeRenter();
+                    Console.WriteLine("Årlige renter anvendt på alle konti.");
+                    Console.WriteLine("Tryk på en tast for at fortsætte.");
+                    Console.ReadKey();
                     break;
                 case "7":
                     return;
